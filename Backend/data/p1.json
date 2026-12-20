@@ -1,0 +1,68 @@
+[
+    {
+    "input": {
+      "ticket_id": "T-20006",
+      "created_at": "2026-11-06T10:00:00Z",
+      "client_id": "C-066",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "Need to see voided payments",
+      "description": "Cash book shows paid items but we also need the ones we cancelled. How do we include those for review?",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "finance",
+      "requires_technical_team": false,
+      "reference_solution": "Turn on Show cancelled in the cash book for this review. Cancelled payments must not count as paid money.",
+      "relevant_source_ids": [
+        "MOD-FINANCE"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20007",
+      "created_at": "2026-11-07T10:00:00Z",
+      "client_id": "C-067",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "Old dated batch",
+      "description": "These goods are beyond their use-by day. Can support move that day forward so we can send them?",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "inventory",
+      "requires_technical_team": false,
+      "reference_solution": "Do not edit the date to make expired goods usable. Stores follows the disposal or return process.",
+      "relevant_source_ids": [
+        "MOD-INVENTORY"
+      ]
+    }
+  },
+  {
+    "input": {
+      "ticket_id": "T-20008",
+      "created_at": "2026-11-08T10:00:00Z",
+      "client_id": "C-068",
+      "priority": "P3",
+      "module": null,
+      "subject": "Rate still old",
+      "description": "Agreed amount isn't coming on the order. Maybe dates? I don't know which customer list is in use.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "sales",
+      "requires_technical_team": false,
+      "reference_solution": "Ask for the customer, item, order date, price list and expected rate. Sales admin checks its start and end dates and corrects only a confirmed date mistake.",
+      "relevant_source_ids": [
+        "MOD-SALES"
+      ]
+    }
+  }
+]
