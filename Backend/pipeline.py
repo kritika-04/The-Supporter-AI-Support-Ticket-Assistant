@@ -30,7 +30,7 @@ import json
 import mainlogic
 from pathlib import Path
 from evaluation_metrics import solvability_accuracy , citation_hit_ratefunc , clarity_f1 , technical_routing_f1 
-# avg_cost_usd_per_ticket
+# ,avg_cost_usd_per_ticket
 BASE_DIR = Path(__file__).resolve().parent
 file_path_input = BASE_DIR / "data" / "practice_tickets.json"
 

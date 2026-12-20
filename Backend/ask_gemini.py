@@ -21,6 +21,7 @@ load_dotenv(dotenv_path=env_path)
 def ask_gemini(prompt, system_instruction):
     try:
         client = genai.Client(api_key=API_KEY)
+        start_time=time.perf_counter()
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
             contents=prompt,
@@ -30,6 +31,19 @@ def ask_gemini(prompt, system_instruction):
                 temperature=0.1,  # Low temperature for deterministic classification
             ),
         )
+        # latency = time.perf_counter() - start_time
+
+        # # Calculate cost from usage metadata
+        # usage = response.usage_metadata
+        # cost = (usage.prompt_token_count * (0.075 / 1_000_000)) + (
+        # usage.candidates_token_count * (0.30 / 1_000_000)
+        # )
+
+        # return {
+        # "text": response.text,
+        # "latency": round(latency, 3),
+        # "cost_usd": round(cost, 6),
+        # }
         return response.text
     except Exception as e:
         print("Gemini API error:", str(e))

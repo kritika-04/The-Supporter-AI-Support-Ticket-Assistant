@@ -118,7 +118,12 @@ def classify_ticket(subject, description, attachments_text):
         #         temperature=0.1
         #     )
         # )
-        response = ask_gemini.ask_gemini(user_input, SYSTEM_PROMPT)
+        response= ask_gemini.ask_gemini(user_input, SYSTEM_PROMPT)
+        # result = ask_gemini.ask_gemini(user_input, SYSTEM_PROMPT)
+        # if result:
+        #     response = result["text"]
+        #     latency = result["latency"]
+        #     cost = result["cost_usd"]
         # Convert JSON response into Python dictionary
         result = json.loads(response)
         # print("Gemini API response:", result)

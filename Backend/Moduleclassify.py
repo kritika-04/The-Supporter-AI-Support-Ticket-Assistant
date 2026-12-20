@@ -67,7 +67,12 @@ Return ONLY a valid JSON object with no markdown backticks, no extra text:
     #         temperature=0.1,  # Low temperature for consistent classification
     #     ),
     # )
-    response=ask_gemini.ask_gemini(prompt, system_instruction)
+    # response,latency,cost=ask_gemini.ask_gemini(prompt, system_instruction)
+    response = ask_gemini.ask_gemini(prompt, system_instruction)
+    # if result:
+    #     response = result["text"]
+    #     latency = result["latency"]
+    #     cost = result["cost_usd"]
     # print(type(response))
     response_json = json.loads(response)
     latency = time.perf_counter() - start_time

@@ -7,3 +7,8 @@
 venv/
 env/
 .venv/
+
+solvablebyai.py
+Moduleclassifyusingembedding
+prompt.txt
+RAGforsolution/generate_solution.py

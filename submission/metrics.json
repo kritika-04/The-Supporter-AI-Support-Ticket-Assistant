@@ -4,7 +4,7 @@
   "dataset": "practice_tickets.json",
   "n_tickets": 20,
   "metrics": {
-    "solvability_accuracy": 0.6,
+    "solvability_accuracy": 0.4,
     "clarity_f1": 0.9286,
     "technical_routing_f1": 0.6,
     "citation_hit_rate": 0.2,

@@ -61,6 +61,12 @@ def AI_support_ticket_solution(input):
                 parts=[input.get("subject"), input.get("description"), input.get("attachments_text")]
                 retrieved_sources=metadatafiltering_embedding.retrieve_relevant_context(" ".join(p for p in parts if p), result2["module"], past_tickets, top_k=3)
                 solution=generatesolution.generate_solution_prompt(input, retrieved_sources, result2["module"])
+                # print(result3)
+                # print(solution)
+                # if result3:
+                #     solution = result3["text"]
+                #     latency = result3["latency"]
+                #     cost = result3["cost_usd"]
                 if not solution:
                      solution = {}
                 else:
@@ -73,6 +79,7 @@ def AI_support_ticket_solution(input):
                 response["citations"]=solution["citations"]
                 response["similar_ticket_ids"]=solution["similar_ticket_ids"]
                 response["confidence"]=solution["confidence"]
+                # response["cost"]=cost
             return response
 # print(AI_support_ticket_solution(input))
 

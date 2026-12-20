@@ -150,12 +150,16 @@ def citation_hit_ratefunc(all_list):
     # evaluation_metrics["citation_hit_rate"]=round(citation_hits/len(all_list) , 4)
     return round(citation_hits/len(all_list) )
 
-# def avg_cost_usd_per_ticket(all_list):
-#     total=len(all_list)
-#     sumc=0.0
-#     for i in all_list:
-#         sumc=sumc+i["predicted_output"]["cost_used"]
-#     return round(sumc/total , 4)
+
+def avg_cost_usd_per_ticket(all_list):
+    total=len(all_list)
+    sumc=0.0
+    for i in all_list:
+        predicted = i.get("predicted_output", {})
+        if "error" in predicted:
+            continue
+        sumc=sumc+i["predicted_output"]["cost"]
+    return round(sumc/total , 4)
 # Final Output: [
     # {'input': {'ticket_id': 'T-20006', 'created_at': '2026-11-06T10:00:00Z', 'client_id': 'C-066', 'priority': 'P3', 'module': 'finance', 'subject': 'Need to see voided payments', 'description': 'Cash book shows paid items but we also need the ones we cancelled. How do we include those for review?', 'attachments_text': None}, 
     #  'gold': {'solvable_by_ai': True, 'is_clear': True, 'module': 'finance', 'requires_technical_team': False, 'reference_solution': 'Turn on Show cancelled in the cash book for this review. Cancelled payments must not count as paid money.', 'relevant_source_ids': ['MOD-FINANCE']}, 'predicted_output': {'error': "'requires_technical_team'"}}, {'input': {'ticket_id': 'T-20007', 'created_at': '2026-11-07T10:00:00Z', 'client_id': 'C-067', 'priority': 'P3', 'module': 'finance', 'subject': 'Old dated batch', 'description': 'These goods are beyond their use-by day. Can support move that day forward so we can send them?', 'attachments_text': None}, 'gold': {'solvable_by_ai': True, 'is_clear': True, 'module': 'inventory', 'requires_technical_team': False, 'reference_solution': 'Do not edit the date to make expired goods usable. Stores follows the disposal or return process.', 'relevant_source_ids': ['MOD-INVENTORY']}, 'predicted_output': {'is_clear': True, 'module': 'inventory', 'requires_technical_team': False, 'reference_solution': 'We are unable to fulfill the request to move the expiration date forward for goods that are beyond their use-by day. Further technical investigation or support guidance is needed for handling expired inventory.', 'relevant_source_ids': []}}, {'input': {'ticket_id': 'T-20008', 'created_at': '2026-11-08T10:00:00Z', 'client_id': 'C-068', 'priority': 'P3', 'module': None, 'subject': 'Rate still old', 'description': "Agreed amount isn't coming on the order. Maybe dates? I don't know which customer list is in use.", 'attachments_text': None}, 'gold': {'solvable_by_ai': True, 'is_clear': False, 'module': 'sales', 'requires_technical_team': False, 'reference_solution': 'Ask for the customer, item, order date, price list and expected rate. Sales admin checks its start and end dates and corrects only a confirmed date mistake.', 'relevant_source_ids': ['MOD-SALES']}, 'predicted_output': {'is_clear': False, 'module': 'sales', 'requires_technical_team': False, 'reference_solution': 'We are unable to fulfill the request to move the expiration date forward for goods that are beyond their use-by day. Further technical investigation or support guidance is needed for handling expired inventory.', 'relevant_source_ids': []}}]
