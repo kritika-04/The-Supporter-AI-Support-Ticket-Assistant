@@ -22,7 +22,7 @@ The system is powered using llm which encourages contextual embedding along with
 ## 2. Architecture
 ```mermaid
 flowchart LR
-  A[New ticket] --> B[preprocessing (is_clear,support,non_support_request)] --> C[module classification] --> D[Metadata Filter] --> E[Top 3 Retrieval] --> F[Generate solutions]
+  A[New ticket] --> B[preprocessing] --> C[module classification] --> D[Metadata Filter] --> E[Top 3 Retrieval] --> F[Generate solutions]
 ```
 TheSupporter architecture is hybrid system which uses llm , sentence transformer and rule based python code.I have used free tier of Gemini API 
 Steps:
