@@ -8,7 +8,3 @@ venv/
 env/
 .venv/
 
-Backend/solvablebyai.py
-Backend/Moduleclassifyusingembedding
-Backend/prompt.txt
-Backend/RAGforsolution/generate_solution.py
