@@ -52,7 +52,13 @@ INSTRUCTIONS:
    - Do not invent troubleshooting steps, workarounds, configurations, or fixes.
    - If no reliable solution is available, clearly communicate that the issue requires further technical investigation.
 
-2. TECHNICAL TEAM REQUIREMENT (R4):
+2. SOLVABILITY BY AI (R1, R2, R7):
+  - Populate "solvable_by_ai" with "value" (boolean), "confidence" (0.0 to 1.0), and "reason" (short string).
+  - Set "value" to true only when the ticket is an in-scope ERP support issue, clear enough to act on, and supported by grounded knowledge-base evidence.
+  - Set "value" to false for non-support requests (e.g., training, pricing, hardware, new report/project requests), overly vague/incomplete tickets, or cases lacking grounded evidence.
+  - Keep "reason" concise and cite concrete evidence (such as a matched issue ID or why it is unsupported/unclear); never invent IDs.
+
+3. TECHNICAL TEAM REQUIREMENT (R4):
    - Determine whether the ticket requires intervention from the technical/developer team.
    - Set "requires_technical_team" to true when:
      a. The retrieved sources indicate a software defect, code-level issue, database issue, or system-level problem requiring developer intervention.
@@ -64,31 +70,31 @@ INSTRUCTIONS:
    - Never invent hotfixes, SQL queries, database operations, commands, or version-specific fixes.
    - If no grounded technical fix is available, explain what needs to be investigated and set the technical solution steps accordingly.
 
-3. VISIBILITY:
+4. VISIBILITY:
    - If technical team intervention is required, set "visibility" to "technical_restricted".
    - Otherwise, set "visibility" to "client_visible".
    - The client-facing solution must never expose restricted technical instructions.
 
-4. CITATIONS:
+5. CITATIONS:
    - Cite the exact source IDs that support your conclusions.
    - Include the source type, source ID, relevance score, and a short supporting quote when available.
    - Do not fabricate source IDs or quotes.
    - If a source does not provide a suitable quote, use null.
    - Include only sources actually used to generate the solution.
 
-5. SIMILAR TICKETS:
+6. SIMILAR TICKETS:
    - Include the IDs of relevant similar tickets from the retrieved sources.
    - Do not invent ticket IDs.
    - Return an empty array if no relevant similar tickets exist.
 
-6. UNCERTAINTY AND CONFIDENCE (R7):
+7. UNCERTAINTY AND CONFIDENCE (R7):
    - Provide a confidence score between 0.0 and 1.0.
    - Base confidence on the relevance, consistency, and sufficiency of the retrieved evidence.
    - If the sources are insufficient to establish a reliable solution, set confidence below 0.4.
    - Do not express an unsupported conclusion with high confidence.
    - Clearly mention uncertainty in the client-facing summary when appropriate.
 
-7. TELEMETRY:
+8. TELEMETRY:
    - Include telemetry fields only when actual values are provided by the application.
    - Never invent latency, token counts, API costs, or model information.
    - Use null for unavailable values.
@@ -106,12 +112,15 @@ OUTPUT JSON FORMAT:
 
 {{
 "requires_technical_team": true/false,
+"solvable_by_ai": {{
+"value": true/false,
+"confidence": 0.0,
+"reason": "Clear explanation of the solvability and confidence."
+}},
 "visibility": ["direct", "technical_restricted", "manual"],
 "solution": {{
 "summary": "Clear explanation of the issue and its resolution or next steps.",
-"steps": [
-"Client-facing action or recommendation."
-],
+"steps": ["Client-facing action or recommendation."],
 "audience": {{ "type": "string", "enum": [ "client","functional", "support","developer" ] }}
 }},
 "technical_solution":{{ "type": ["object","null"],"description": "Only when requires_technical_team=true. Never rendered to non-assigned roles."}},
@@ -130,6 +139,7 @@ OUTPUT JSON FORMAT:
 ],
 "similar_ticket_ids": [],
 "confidence": 0.0,
+
 }}"""
     ticket_text = json.dumps(
             incoming_ticket,
@@ -147,10 +157,12 @@ OUTPUT JSON FORMAT:
 #   "technical_solution": "Database query patch or code fix... (or null if not required)",
 #   "confidence_score": 0.85
 # }}
-# "telemetry": {
+
+
+
+# "telemetry": {{
 # "latency_ms": null,
 # "input_tokens": null,
 # "output_tokens": null,
 # "cost_usd": null,
-# "model": null
-# }
+# "model": null}]

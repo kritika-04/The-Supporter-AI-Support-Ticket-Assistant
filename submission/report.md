@@ -1,8 +1,8 @@
 ---
 candidate_name: Kritika Balpande
-github_repo: ""
-llm_models: []                # provider, model and purpose, e.g. ["OpenAI gpt-x (solutions)"]. Use ["none"] if no LLM is used.
-embedding_model: ""           # e.g. "bge-small-en". Use "none" if none is used.
+github_repo: https://github.com/kritika-04/The-Supporter-AI-Support-Ticket-Assistant
+llm_models: [gemini-3.5-flash-lite]                # provider, model and purpose, e.g. ["OpenAI gpt-x (solutions)"]. Use ["none"] if no LLM is used.
+embedding_model: sentence-transformer          # e.g. "bge-small-en". Use "none" if none is used.
 retrieval: ""                 # one line, e.g. "BM25 + vector search, top 5"
 storage: []                   # e.g. ["LanceDB"] or ["JSON files"]
 extensions_built: []          # optional extras built, from: mcp, graphrag, smarter_retrieval, better_testing, safety, cost_speed
@@ -25,6 +25,10 @@ p95_latency_seconds: 0.0      # 95% of tickets complete within this many seconds
 
 ## 1. Summary
 <!-- [max 80 words] What did you build, and what is the strongest aspect of your solution? -->
+The Supporter is AI powered system which analyse ticket which helps support team to process each support ticket.
+It not only flag incomplete ticket but also suggest what is missing and give suggestions on how to write it properly.
+If system requires technical soltion it gives suggestion using knowledge base.
+The system is powered using llm which encourages contextual embedding along with rule based code wherever it is needed.
 
 ## 2. Architecture
 <!-- [max 150 words + one diagram]
@@ -35,6 +39,42 @@ p95_latency_seconds: 0.0      # 95% of tickets complete within this many seconds
 flowchart LR
   A[New ticket] --> B[...]
 ```
+The Supporter architecture is hybrid system which uses llm and rule based python code
+I have used free tier of Gemini API 
+To build this system I have used llm and sentence trensformer 
+Note : I have build this project according to data given to me 
+in practice dataset there are only 60 tickets and I have used Gemini which large context window So I have passed the content of document directly as prompt in some appliation for fast retrieval and also I have not used vector database like chromadb also due to small ssize of data 
+but This process is not applicable everywhere
+Hence I understand that for production ready setup following ways are necessary
+- Dividing content into chunk size
+- Using vector database etc
+
+Following are the step by step process
+1-- input ticket in format given in file input_format.json will first go to preprocessing file.
+Here following things takes place
+Input subject , alternative text and description is merged into single string
+ i-- Check input is none or not
+ ii-- Check input is empty or not
+ iii-- Check input is incomplete or not , using rule based code
+ iv-- Then input text passed to llm to generate following information
+     """{
+  "is_support_request": true/false,
+  "is_incomplete": true/false,
+  "missing_details_reason": "string or null",
+  "non_support_reason": "string or null",
+  "clarity":{
+   "is_clear": true/false,
+   "missing_information": [],
+  "suggested_rewrite": null
+     }"""
+Note: Ticket is only passed to llm if and only if it is not empty
+2-- Then to classify ticket based on module we will pass each content of module to llm along with ticket text 
+3-- Once we get the module of ticket them the system perform metadata filtering to get the past ticket of that particular module
+4-- Then using sentence transformer we will compute embedding of query and past ticket
+5-- Retrieve top 3 past tickets
+6-- Find solution using knowledge base
+
+
 
 ## 3. How it decides
 <!-- [max 250 words] Bullet points are fine. In a few lines each:

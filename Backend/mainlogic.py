@@ -49,7 +49,7 @@ def AI_support_ticket_solution(input):
         response["ticket_id"]=input["ticket_id"]
         if(result["status"] == "complete"):
             result = classify_ticket(input["subject"], input["description"], input["attachments_text"])
-            print(result,type(result))
+            # print(result,type(result))
             response["clarity"]["is_clear"]=result["clarity"]["is_clear"]
             response["clarity"]["missing_information"]=result["clarity"]["missing_information"]
             response["clarity"]["suggested_rewrite"]=result["clarity"]["suggested_rewrite"]
@@ -65,6 +65,8 @@ def AI_support_ticket_solution(input):
                      solution = {}
                 else:
                     solution = json.loads(solution)
+                
+                response["solvable_by_ai"]=solution["solvable_by_ai"]["value"]
                 response["requires_technical_team"]=solution["requires_technical_team"]
                 response["visibility"]=solution["visibility"]
                 response["solution"]=solution["solution"]
@@ -73,6 +75,6 @@ def AI_support_ticket_solution(input):
                 response["similar_ticket_ids"]=solution["similar_ticket_ids"]
                 response["confidence"]=solution["confidence"]
             return response
-# print(AI_support_ticket_solution(input))
+print(AI_support_ticket_solution(input))
 
 
