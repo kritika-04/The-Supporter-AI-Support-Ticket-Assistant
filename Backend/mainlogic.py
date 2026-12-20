@@ -65,7 +65,6 @@ def AI_support_ticket_solution(input):
                      solution = {}
                 else:
                     solution = json.loads(solution)
-                
                 response["solvable_by_ai"]=solution["solvable_by_ai"]["value"]
                 response["requires_technical_team"]=solution["requires_technical_team"]
                 response["visibility"]=solution["visibility"]
@@ -75,6 +74,6 @@ def AI_support_ticket_solution(input):
                 response["similar_ticket_ids"]=solution["similar_ticket_ids"]
                 response["confidence"]=solution["confidence"]
             return response
-print(AI_support_ticket_solution(input))
+# print(AI_support_ticket_solution(input))
 
 

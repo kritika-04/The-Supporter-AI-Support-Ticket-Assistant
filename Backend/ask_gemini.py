@@ -34,3 +34,6 @@ def ask_gemini(prompt, system_instruction):
     except Exception as e:
         print("Gemini API error:", str(e))
         return None
+
+
+

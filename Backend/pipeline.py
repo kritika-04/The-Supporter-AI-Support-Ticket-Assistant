@@ -29,10 +29,10 @@ import time
 import json
 import mainlogic
 from pathlib import Path
-from evaluation_metrics import solvability_accuracy , citation_hit , clarity_f1 , technical_routing_f1 
+from evaluation_metrics import solvability_accuracy , citation_hit_ratefunc , clarity_f1 , technical_routing_f1 
 # avg_cost_usd_per_ticket
 BASE_DIR = Path(__file__).resolve().parent
-file_path_input = BASE_DIR / "data" / "p1.json"
+file_path_input = BASE_DIR / "data" / "practice_tickets.json"
 
 final_list=[]
 
@@ -52,10 +52,9 @@ def generate_output_practiceset(input):
         "requires_technical_team": result["requires_technical_team"],
         "reference_solution": result["solution"]["summary"] if result["solution"] else None,
         "relevant_source_ids": [citation["id"] for citation in result["citations"]] if result["citations"] else [],
-        
-        # "cost_used":result["telemetry"]["cost_usd"]
     }
     return predicted_output
+
 
 # def batch_processing(final_list):
 #     # output_list=[]
@@ -98,7 +97,7 @@ def batch_processing(final_list):
 
         print("Completed:", ticket_input.get("ticket_id"))
 
-        time.sleep(1)
+        time.sleep(10)
 
     return evaluated_list
 
@@ -106,16 +105,19 @@ def batch_processing(final_list):
 
 
 loaded_inputs=load_input_data(file_path_input)
-# print("Loaded Inputs:", loaded_inputs)
-# print(type(loaded_inputs))
+
 final_output=batch_processing(loaded_inputs)
 print("Final Output:", final_output)
-# evaluation_metrics={}
+
+print(f"Eval metrics {solvability_accuracy(final_output)}")
+print(f"Eval metrics {clarity_f1(final_output)}")
+print(f"Eval metrics {citation_hit_ratefunc(final_output)}")
+print(f"Eval metrics {technical_routing_f1(final_output)}")
 evaluation_metrics={
     "solvability_accuracy":solvability_accuracy(final_output),
     "clarity_f1":clarity_f1(final_output),
     "technical_routing_f1":technical_routing_f1(final_output),
-    "citation_hit_rate":citation_hit(final_output),
+    "citation_hit_rate":citation_hit_ratefunc(final_output),
     # "avg_cost_usd_per_ticket":avg_cost_usd_per_ticket(final_output)
 }
 print(evaluation_metrics)

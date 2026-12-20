@@ -38,7 +38,7 @@ def retrieve_relevant_context(
     for idx in top_indices:
         retrieved_sources.append(
             {
-                "source_id": f"past_tickets.json:{filtered_tickets[idx]['ticket_id']}",
+                "source_id": filtered_tickets[idx]['ticket_id'],
                 "score": float(similarities[idx]),
                 "data": filtered_tickets[idx],
             }

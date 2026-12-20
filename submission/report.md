@@ -37,7 +37,7 @@ The system is powered using llm which encourages contextual embedding along with
      State in one line why you chose this flow over a simpler one. -->
 ```mermaid
 flowchart LR
-  A[New ticket] --> B[...]
+  A[New ticket] --> B[preprocessing] --> C
 ```
 The Supporter architecture is hybrid system which uses llm and rule based python code
 I have used free tier of Gemini API 
@@ -74,7 +74,9 @@ Note: Ticket is only passed to llm if and only if it is not empty
 5-- Retrieve top 3 past tickets
 6-- Find solution using knowledge base
 
-
+<!-- ## 3. How to run the application
+1-- There are two files one is for batch processing of practise ticket which generates list of output of 20 past tickets That batch output can be seen in practise_output.json
+2-- There is one file which contains one ticket to pass as input generate output of only one ticket -->
 
 ## 3. How it decides
 <!-- [max 250 words] Bullet points are fine. In a few lines each:
@@ -87,23 +89,32 @@ Note: Ticket is only passed to llm if and only if it is not empty
 ## 4. Finding the right sources
 <!-- [max 150 words] How do you find the right past tickets and module notes for a new ticket?
      Why this approach and not a simpler one? -->
+     For finding the past tickets There are two stages :
+     Stage 1: Find the module to which input ticket belongs to
+     Stage 2: Here the system uses filtering and vector retrieval 
+     -- The classified module of input ticket is used to filter the past tickets
+     for example if input ticket is of finance module then only finance past ticket is used as past module.
+     -- Vector computation of input ticket and past tickets
+     -- Retrieing top 3 tickets to used as knowledge base to pass to llm.
+     -- Required output is generated
 
 ## 5. Techniques and why
 <!-- At most 5 rows. One row per important technique or optional extra. Short phrases are fine.
      "Evidence" = a number from testing, or a real ticket ID where the technique made a difference. -->
 | Technique | Simpler option | Why I chose it | Evidence |
 |---|---|---|---|
-| | | | |
+| LLM classification |Rule or keyword based classification | Understand contextual meaning | |
+| Metadata filtering and vector retrieval| We can direct pass all the tickets as prmpt | To reduce context size by passing only relevant information|
 
 ## 6. Results
 <!-- [max 200 words, not counting the table]
      First, the table. The numbers must be EXACTLY the same as in metrics.json. -->
 | Metric | Value on practice_tickets |
 |---|---|
-| solvability_accuracy | |
-| clarity_f1 | |
-| technical_routing_f1 | |
-| citation_hit_rate | |
+| solvability_accuracy |0.5 |
+| clarity_f1 | 0.9286|
+| technical_routing_f1 |0.6 |
+| citation_hit_rate |0.4 |
 | avg_cost_usd_per_ticket | |
 
 <!-- Then: 3 tickets your system got wrong (or nearly wrong). For each one: ticket ID, what happened,
@@ -112,3 +123,9 @@ Note: Ticket is only passed to llm if and only if it is not empty
 ## 7. Limitations and next steps
 <!-- [max 150 words] Where does your system fail? What would you do with one more week?
      List any assumptions you made where the instructions were unclear. -->
+     --1 Major functions of application depend on llm classification and accurate LLM classifcation depend on good prompt. Unclear or incomplete prompt can cause issue.
+     --2 Less use of rule based and other techniques.
+     --3 Not so accurate the system is due to small size of training it may overfit
+
+     IF I get time of 1 week I will more thoroughly study the sytem design and try to use more techniques like metadata filtering , hybrid combination of ranking , reranking,
+     and try to provide more detailed prompt by increasing accuracy and reducing latency , cost etc.

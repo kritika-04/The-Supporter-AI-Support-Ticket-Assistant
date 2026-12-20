@@ -68,7 +68,7 @@ Return ONLY a valid JSON object with no markdown backticks, no extra text:
     #     ),
     # )
     response=ask_gemini.ask_gemini(prompt, system_instruction)
-    print(type(response))
+    # print(type(response))
     response_json = json.loads(response)
     latency = time.perf_counter() - start_time
     return response_json
